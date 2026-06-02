@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import {
   FaGithub,
   FaFacebook,
@@ -9,6 +12,8 @@ import {
 } from "react-icons/fa";
 
 export default function Home() {
+  const [selectedSample, setSelectedSample] = useState<string | null>(null);
+
   return (
     <main className="text-white min-h-screen font-sans selection:bg-blue-600 selection:text-white relative overflow-x-hidden">
       
@@ -67,6 +72,13 @@ export default function Home() {
         </div>
 
         <div className="flex gap-4 flex-wrap justify-center">
+          <a
+            href="#resume"
+            className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-8 py-3.5 rounded-xl font-semibold transition-all duration-300 shadow-xl shadow-blue-600/20 hover:shadow-indigo-500/40 transform hover:-translate-y-1"
+          >
+            View Resume
+          </a>
+
           <a
             href="#projects"
             className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-8 py-3.5 rounded-xl font-semibold transition-all duration-300 shadow-xl shadow-blue-600/20 hover:shadow-indigo-500/40 transform hover:-translate-y-1"
@@ -201,6 +213,81 @@ export default function Home() {
         </div>
       </section>
 
+      {/* RESUME SECTION */}
+      <section id="resume" className="py-24 px-6 bg-zinc-950/30 border-t border-b border-zinc-900/50 backdrop-blur-md relative z-20">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <h2 className="text-4xl font-bold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-400">
+                Resume
+              </h2>
+              <p className="text-zinc-400 max-w-3xl text-sm md:text-base">
+                Professional summary, core competencies, and recent career achievements in one place for hiring, consulting, or technical collaboration.
+              </p>
+            </div>
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:from-blue-500 hover:to-indigo-500 transition-all duration-300 shadow-lg shadow-blue-700/20"
+            >
+              Contact for full resume
+            </a>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="bg-gradient-to-b from-zinc-900/70 to-zinc-950/90 border border-zinc-800/60 rounded-3xl p-8">
+              <h3 className="text-2xl font-semibold mb-5 text-white">Professional Summary</h3>
+              <p className="text-zinc-400 leading-8 text-sm md:text-base">
+                Accomplished Flutter developer and computer technology specialist with deep experience in mobile and web application delivery, production release pipelines, device repair,
+                and technical operations. I combine software architecture skills with practical hardware/service engineering to deliver reliable, production-ready solutions.
+              </p>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl bg-zinc-950/70 border border-zinc-800/70 p-5">
+                  <h4 className="text-sm uppercase tracking-[0.25em] text-zinc-400 mb-3">Core Skills</h4>
+                  <ul className="text-zinc-300 text-sm space-y-2">
+                    <li>Flutter / Dart</li>
+                    <li>REST APIs / Firebase</li>
+                    <li>CI/CD & app store releases</li>
+                    <li>UX-focused mobile UI</li>
+                    <li>Hardware diagnostics</li>
+                  </ul>
+                </div>
+                <div className="rounded-2xl bg-zinc-950/70 border border-zinc-800/70 p-5">
+                  <h4 className="text-sm uppercase tracking-[0.25em] text-zinc-400 mb-3">Tools & Technologies</h4>
+                  <ul className="text-zinc-300 text-sm space-y-2">
+                    <li>Git / GitHub</li>
+                    <li>Firebase / Firestore</li>
+                    <li>App Store Connect</li>
+                    <li>Google Play Console</li>
+                    <li>Windows / Linux repair</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <div className="bg-gradient-to-b from-zinc-900/70 to-zinc-950/90 border border-zinc-800/60 rounded-3xl p-8">
+                <h3 className="text-2xl font-semibold mb-5 text-white">Career Highlights</h3>
+                <ul className="text-zinc-400 list-disc ml-5 space-y-3 text-sm leading-relaxed">
+                  <li>Delivered mission-critical mobile products for MUVR Technologies with live customer and driver applications.</li>
+                  <li>Maintained mobile build pipelines and production deployment workflows for iOS and Android releases.</li>
+                  <li>Designed multi-platform solutions used in e-learning, booking, and event scanning systems.</li>
+                  <li>Supported field operations, troubleshooting, and emergency response systems for DILG contact tracing.</li>
+                </ul>
+              </div>
+              <div className="bg-gradient-to-b from-zinc-900/70 to-zinc-950/90 border border-zinc-800/60 rounded-3xl p-8">
+                <h3 className="text-2xl font-semibold mb-5 text-white">Resume Details</h3>
+                <div className="text-zinc-400 text-sm space-y-4">
+                  <p><span className="font-semibold text-zinc-300">Name:</span> James Carlo R. Rosales</p>
+                  <p><span className="font-semibold text-zinc-300">Location:</span> Cebu City, Philippines</p>
+                  <p><span className="font-semibold text-zinc-300">Email:</span> rosales.jamescarlo31@gmail.com</p>
+                  <p><span className="font-semibold text-zinc-300">Phone:</span> +63 931 060 6090</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* PROJECTS SECTION */}
       <section id="projects" className="py-24 px-6 relative z-20">
         <div className="max-w-6xl mx-auto">
@@ -211,15 +298,63 @@ export default function Home() {
             Mobile and web applications built from code to production deployment.
           </p>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
             {/* Project 1 */}
             <div className="bg-gradient-to-b from-zinc-900/60 to-zinc-950/80 border border-zinc-800/50 rounded-2xl p-6 hover:scale-[1.03] hover:border-indigo-500/40 hover:shadow-xl hover:shadow-indigo-950/30 transition-all duration-300 backdrop-blur-md group flex flex-col justify-between">
               <div>
                 <FaLaptopCode className="text-4xl mb-4" style={{ fill: "url(#blue-indigo-gradient)" }} />
                 <h3 className="text-2xl font-semibold mb-3 group-hover:text-blue-400 transition-colors duration-300">E-Learning App</h3>
                 <p className="text-zinc-400 text-sm leading-relaxed mb-4">
-                  An advanced educational hub featuring secure client-side user authentication modules, instant real-time file sharing layers, and clean UI configurations.
+                  An advanced educational hub featuring secure client-side user authentication modules, instant real-time video call, and clean UI configurations.
                 </p>
+
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-4">
+                  <div
+                    className="relative rounded-3xl overflow-hidden border border-zinc-800/50 shadow-xl shadow-zinc-950/20 cursor-pointer group"
+                    onClick={() => setSelectedSample("/e-learning-home.png")}
+                  >
+                    <img
+                      src="/e-learning-home.png"
+                      alt="E-Learning app home screen preview"
+                      className="w-full h-28 object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  <div
+                    className="relative rounded-3xl overflow-hidden border border-zinc-800/50 shadow-xl shadow-zinc-950/20 cursor-pointer group"
+                    onClick={() => setSelectedSample("/e-learning-video-call.png")}
+                  >
+                    <img
+                      src="/e-learning-video-call.png"
+                      alt="E-Learning app video call screen preview"
+                      className="w-full h-28 object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  <div
+                    className="relative rounded-3xl overflow-hidden border border-zinc-800/50 shadow-xl shadow-zinc-950/20 cursor-pointer group"
+                    onClick={() => setSelectedSample("/e-learning-teachers.png")}
+                  >
+                    <img
+                      src="/e-learning-teachers.png"
+                      alt="E-Learning app teachers screen preview"
+                      className="w-full h-28 object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  <div
+                    className="relative rounded-3xl overflow-hidden border border-zinc-800/50 shadow-xl shadow-zinc-950/20 cursor-pointer group"
+                    onClick={() => setSelectedSample("/e-learning-lessons.png")}
+                  >
+                    <img
+                      src="/e-learning-lessons.png"
+                      alt="E-Learning app lessons screen preview"
+                      className="w-full h-28 object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                </div>
+
+                <div className="text-zinc-400 text-xs">Tap any image to view fullscreen.</div>
               </div>
               <div className="flex flex-wrap gap-1.5 text-[11px] text-indigo-300 font-medium pt-4 border-t border-zinc-900">
                 <span>Flutter</span> • <span>100ms API (Video/Audio)</span> • <span>HyperPay</span> • <span>Stripe</span>
@@ -253,9 +388,84 @@ export default function Home() {
                 <span>QR/Barcode API</span> • <span>Offline Cache Sync</span> • <span>Firestore</span>
               </div>
             </div>
+
+            {/* Project 4 */}
+            <div className="bg-gradient-to-b from-zinc-900/60 to-zinc-950/80 border border-zinc-800/50 rounded-2xl p-6 hover:scale-[1.03] hover:border-indigo-500/40 hover:shadow-xl hover:shadow-indigo-950/30 transition-all duration-300 backdrop-blur-md group flex flex-col justify-between">
+              <div>
+                <FaLaptopCode className="text-4xl mb-4" style={{ fill: "url(#blue-indigo-gradient)" }} />
+                <h3 className="text-2xl font-semibold mb-3 group-hover:text-blue-400 transition-colors duration-300">Mover App</h3>
+                <p className="text-zinc-400 text-sm leading-relaxed mb-4">
+                  Driver/Customer logistics app with live route tracking, pickup delivery workflows, and in-app dispatch notifications.
+                </p>
+
+                <div className="grid gap-3 sm:grid-cols-3 mb-4">
+                  <div
+                    className="relative rounded-3xl overflow-hidden border border-zinc-800/50 shadow-xl shadow-zinc-950/20 cursor-pointer group"
+                    onClick={() => setSelectedSample("/mover-home.png")}
+                  >
+                    <img
+                      src="/mover-home.png"
+                      alt="Mover app home screen preview"
+                      className="w-full h-28 object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div
+                    className="relative rounded-3xl overflow-hidden border border-zinc-800/50 shadow-xl shadow-zinc-950/20 cursor-pointer group"
+                    onClick={() => setSelectedSample("/mover-map.png")}
+                  >
+                    <img
+                      src="/mover-map.png"
+                      alt="Mover app map screen preview"
+                      className="w-full h-28 object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div
+                    className="relative rounded-3xl overflow-hidden border border-zinc-800/50 shadow-xl shadow-zinc-950/20 cursor-pointer group"
+                    onClick={() => setSelectedSample("/mover-track.png")}
+                  >
+                    <img
+                      src="/mover-track.png"
+                      alt="Mover app tracking screen preview"
+                      className="w-full h-28 object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                </div>
+
+                <div className="text-zinc-400 text-xs">Tap any image to view fullscreen.</div>
+              </div>
+              <div className="flex flex-wrap gap-1.5 text-[11px] text-indigo-300 font-medium pt-4 border-t border-zinc-900">
+                <span>Flutter</span> • <span>Geo GPS</span> • <span>Realtime Dispatch</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
+
+      {selectedSample ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+          onClick={() => setSelectedSample(null)}
+        >
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              setSelectedSample(null);
+            }}
+            className="absolute top-4 right-4 rounded-full bg-black/70 px-4 py-2 text-3xl font-bold text-white shadow-lg shadow-black/50 hover:bg-black/90"
+            aria-label="Close fullscreen sample"
+          >
+            ×
+          </button>
+          <div onClick={(event) => event.stopPropagation()}>
+            <img
+              src={selectedSample}
+              alt="Fullscreen E-Learning app sample preview"
+              className="max-w-[90vw] max-h-[90vh] rounded-3xl border border-white/10 object-contain shadow-2xl bg-zinc-950"
+            />
+          </div>
+        </div>
+      ) : null}
 
       {/* TECHNICAL SERVICES SECTION */}
       <section className="py-24 px-6 bg-zinc-950/40 border-t border-b border-zinc-900/50 backdrop-blur-md relative z-20">
