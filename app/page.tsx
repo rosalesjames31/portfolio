@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import FacebookEmbed from "./FacebookEmbed";
 import {
   FaGithub,
   FaFacebook,
@@ -13,6 +14,7 @@ import {
 
 export default function Home() {
   const [selectedSample, setSelectedSample] = useState<string | null>(null);
+  const [showResume, setShowResume] = useState<boolean>(false);
 
   return (
     <main className="text-white min-h-screen font-sans selection:bg-blue-600 selection:text-white relative overflow-x-hidden">
@@ -63,7 +65,7 @@ export default function Home() {
         </h1>
 
         <p className="text-lg md:text-2xl font-medium tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-zinc-400 via-zinc-200 to-zinc-400 mb-4 max-w-3xl">
-          Flutter Developer & Computer Technology Specialist
+          Full Stack - Flutter Developer & IT Specialist
         </p>
 
         <div className="flex items-center gap-2 text-zinc-400 text-sm md:text-base mb-10 bg-zinc-900/60 px-4 py-2 rounded-full border border-zinc-800/80 backdrop-blur-sm">
@@ -169,7 +171,7 @@ export default function Home() {
                   Dec 2025 - Apr 2026
                 </span>
               </div>
-              <p className="text-xs text-zinc-500 mb-4 italic">Wilmington, DE, United States (Remote / Production Infrastructure)</p>
+              <p className="text-xs text-zinc-500 mb-4 italic">Wilmington, DE, United States (Remote Work - Night Shift)</p>
               <ul className="list-disc ml-6 text-zinc-400 space-y-2 text-sm leading-relaxed">
                 <li>Complete lifecycle management of iOS and Android production deployments, app signing protocols, automated release builds, and crucial maintenance hotfixes directly onto the Apple App Store and Google Play Store.</li>
                 <li>Architected full features across dual ecosystems: an on-demand logistics/moving <span className="text-zinc-200 font-medium">Customer App</span> featuring dynamic pricing, chat, secure gateways, and map streams, and a specialized <span className="text-zinc-200 font-medium">Driver App</span> implementing real-time request dispatches, live route navigation workflows, earnings tracking dashboards, and push notifications.</li>
@@ -226,8 +228,8 @@ export default function Home() {
               </p>
             </div>
             <a
-              href="#contact"
-              className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:from-blue-500 hover:to-indigo-500 transition-all duration-300 shadow-lg shadow-blue-700/20"
+              onClick={() => setShowResume(true)}
+              className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:from-blue-500 hover:to-indigo-500 transition-all duration-300 shadow-lg shadow-blue-700/20 cursor-pointer"
             >
               Contact for full resume
             </a>
@@ -258,7 +260,16 @@ export default function Home() {
                     <li>Firebase / Firestore</li>
                     <li>App Store Connect</li>
                     <li>Google Play Console</li>
-                    <li>Windows / Linux repair</li>
+                    <li>Windows / macOS repair</li>
+                  </ul>
+                </div>
+                <div className="rounded-2xl bg-zinc-950/70 border border-zinc-800/70 p-5">
+                  <h4 className="text-sm uppercase tracking-[0.25em] text-zinc-400 mb-3">Basic Knowledge</h4>
+                  <ul className="text-zinc-300 text-sm space-y-2">
+                    <li>TypeScript</li>
+                    <li>React</li>
+                    <li>HTML</li>
+                    <li>Laravel</li>
                   </ul>
                 </div>
               </div>
@@ -467,6 +478,50 @@ export default function Home() {
         </div>
       ) : null}
 
+      {/* RESUME PDF MODAL */}
+      {showResume ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+          onClick={() => setShowResume(false)}
+        >
+          <div className="w-full max-w-4xl h-[90vh] bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+            {/* Header */}
+            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 p-4 flex items-center justify-between">
+              <h2 className="text-white font-semibold text-lg">My Resume</h2>
+              <button
+                type="button"
+                onClick={() => setShowResume(false)}
+                className="text-white hover:bg-white/20 rounded-lg px-3 py-1 transition-all text-2xl font-bold"
+                aria-label="Close resume"
+              >
+                ×
+              </button>
+            </div>
+            
+            {/* PDF Viewer */}
+            <div className="flex-1 overflow-auto bg-gray-100">
+              <iframe
+                src="/resume.pdf#toolbar=1&navpanes=0&scrollbar=1"
+                className="w-full h-full border-none"
+                title="James Carlo R. Rosales Resume"
+              />
+            </div>
+            
+            {/* Footer Actions */}
+            <div className="bg-gray-50 p-4 border-t border-gray-200 flex items-center justify-between">
+              <p className="text-sm text-gray-600">James Carlo R. Rosales - Resume</p>
+              <a
+                href="/resume.pdf"
+                download="James_Carlo_Rosales_Resume.pdf"
+                className="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-lg hover:shadow-lg transition-all"
+              >
+                Download PDF
+              </a>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
       {/* TECHNICAL SERVICES SECTION */}
       <section className="py-24 px-6 bg-zinc-950/40 border-t border-b border-zinc-900/50 backdrop-blur-md relative z-20">
         <div className="max-w-5xl mx-auto">
@@ -487,15 +542,32 @@ export default function Home() {
             />
           </div>
 
+
+          {/* Facebook Posts Gallery */}
+          <div className="mb-14">
+            <h3 className="text-2xl font-bold mb-8 text-zinc-300">Recent Work & Updates</h3>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <FacebookEmbed href="https://www.facebook.com/yamyamMobileTechMotoRepair/posts/pfbid0EDnB4PmA44yYAHntsmHwHr9UCUTjBR93HXDBhgQZrZeKKECrXmJpxjHcv1nF4P3Gl" width="100%" />
+
+              <FacebookEmbed href="https://www.facebook.com/yamyamMobileTechMotoRepair/posts/pfbid02sdtjJPCcFgMvMPK8uznC2zpmupa92zAchoZDMGpLCp4DCZamVrkVWu8QSHsoHGkBl" width="100%" />
+              <FacebookEmbed href="https://www.facebook.com/yamyamMobileTechMotoRepair/posts/pfbid02e7mGmECnZTe6j7gKBRkeJDRBP5b8QAhc4UimbE2t45mJ5zuZwnDfAzNm7dSRMFcgl" width="100%" />
+              <FacebookEmbed href="https://www.facebook.com/yamyamMobileTechMotoRepair/posts/pfbid02mWQvqTu6a4HVpAksfbzPa4dZvTyV68tdVAitr2AU21T81D4Xqt2n3XeLDC5CW6uxl" width="100%" />
+              <FacebookEmbed href="https://www.facebook.com/yamyamMobileTechMotoRepair/posts/pfbid021e35gwiwFur5B4Zu56v2kAV68nQ1wUTLY42Lsv2xW9xReVBiqprPSk93aKpX8Qhjl" width="100%" />
+              <FacebookEmbed href="https://www.facebook.com/yamyamMobileTechMotoRepair/posts/pfbid02x5X5LUcxH22qDAZPhrzpM7bvmzh3gXX4MuADPXFkaFkSXo5H7ByZKZx9UXiiAjZvl" width="100%" />
+              <FacebookEmbed href="https://www.facebook.com/yamyamMobileTechMotoRepair/posts/pfbid024WN3hcBhAU4Cg6YSmmvNBc8aav6uRuX9sgp2gpTejijfw9WwQNsBxJSj8cUFWE5Ml" width="100%" />
+              <FacebookEmbed href="https://www.facebook.com/yamyamMobileTechMotoRepair/posts/pfbid06DXXKck7iVUxtbxNxVJC7BPDUh3jEpUAcRooag5UHGtrsmUqAc7TeA8wtLzddEfMl" width="100%" />
+            </div>
+          </div>
+
           <div className="grid md:grid-cols-2 gap-6">
             {/* PC Repair Card */}
             <div className="bg-gradient-to-b from-zinc-900/50 to-zinc-950/80 border border-zinc-800/50 rounded-2xl p-8 backdrop-blur-md hover:border-emerald-500/30 transition-all duration-300">
               <FaTools className="text-4xl mb-5" style={{ fill: "url(#emerald-teal-gradient)" }} />
               <h3 className="text-2xl font-bold mb-4 text-white">PC & Laptop Engineering</h3>
               <ul className="space-y-3 text-zinc-400 text-sm">
-                <li className="hover:text-zinc-200 transition-colors">• Hardware Upgrades (High-speed NVMe/SATA SSDs & RAM Arrays).</li>
-                <li className="hover:text-zinc-200 transition-colors">• Component Replacement (Keyboards, Thermal Modules, Batteries, Switches).</li>
-                <li className="hover:text-zinc-200 transition-colors">• OS Installation & Initialization (Windows/Linux Formatting, Tweaking, System Optimization).</li>
+                <li className="hover:text-zinc-200 transition-colors">• Hardware Upgrades (High-speed NVMe/SATA SSDs & RAM).</li>
+                <li className="hover:text-zinc-200 transition-colors">• Component Replacement (Keyboards, Thermal Modules, Batteries, LCD).</li>
+                <li className="hover:text-zinc-200 transition-colors">• OS Installation & Initialization (Windows/macOS Formatting, Tweaking, System Optimization).</li>
                 <li className="hover:text-zinc-200 transition-colors">• Preventive Maintenance (Complete Deep-Cleaning, Dust extractions, and System Testing).</li>
               </ul>
             </div>
